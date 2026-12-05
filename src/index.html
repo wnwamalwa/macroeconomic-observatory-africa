@@ -22,6 +22,7 @@
   <a href="#overview" data-grp="overview">Overview</a>
   <a href="#shocks" data-grp="shocks">Shocks</a>
   <a href="#scenarios" data-grp="scenarios">Scenarios</a>
+  <a href="#kenya-sam" data-grp="ksam">Kenya SAM</a>
   <a href="#policy" data-grp="policy">Policy</a>
   <a href="#decisions" data-grp="decisions">Decisions</a>
 </nav>
@@ -292,6 +293,44 @@
 </section>
 
 <!-- 9 ABOUT -->
+<section class="tabpanel" id="tab-ksam" hidden>
+  <div class="head"><h2>Kenya SAM Policy Simulator</h2><span class="sub">Social Accounting Matrix multipliers · Kenya 2024 · model built in GAMS</span></div>
+  <div class="panel">
+    <p class="aboutp">When government spends money in one sector, the effect spreads. Farmers and firms buy inputs from other sectors (<b>production linkages</b>), and the wages and profits they earn are spent again by households (<b>income linkages</b>). This continues until the money leaves the cycle as taxes, savings or imports. A Social Accounting Matrix (SAM) captures both channels. A standard input–output model captures only the first.</p>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Try a policy</h3>
+      <label class="small muted" for="ksPreset">Programme</label>
+      <select id="ksPreset" class="ks-sel"></select>
+      <label class="small muted" for="ksAmt" style="margin-top:12px;display:block">Annual spending: <b id="ksAmtV" class="mono"></b></label>
+      <input id="ksAmt" type="range" min="1" max="100" step="1" value="10" class="ks-range">
+      <div class="kpis ks-kpis" id="ksKpi"></div>
+      <h3 style="margin-top:16px">Where the money goes</h3>
+      <div id="ksLeak"></div>
+    </div>
+    <div class="panel">
+      <h3>Extra output by sector (KSh bn)</h3>
+      <div id="ksSec"></div>
+      <p class="note" style="margin-top:10px">The school-meals mix is illustrative (50% food, 25% processed goods, 8% trade, 7% transport, 10% services). Replace it with programme procurement data for a real assessment.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Multipliers: output per KSh 1 of extra demand</h3>
+    <p class="note" style="margin-bottom:10px"><span class="ks-key io"></span>Production linkages only (input–output, Type I) &nbsp; <span class="ks-key ind"></span>Added by household income and spending (SAM)</p>
+    <div id="ksMult"></div>
+    <details style="margin-top:12px"><summary class="small">Show the multiplier table</summary><div style="overflow-x:auto"><table class="ks-table" id="ksMultT"></table></div></details>
+  </div>
+  <div class="panel">
+    <h3>Data, method and limits</h3>
+    <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:4px">
+      <li><b>Data:</b> KNBS <i>Economic Survey 2025</i> production accounts (8 sectors), calibrated to 2024 GDP, revenue, deficit and remittances, and balanced with the RAS method.</li>
+      <li><b>Model:</b> SAM multiplier model. Production sectors, labour, capital, households and enterprises are endogenous; government, savings–investment and the rest of the world are exogenous. The calculation here is the same as the GAMS code.</li>
+      <li><b>Limits:</b> a prototype with one household group and assumed factor shares. Multipliers are best read as upper bounds. Prices are fixed and spare capacity is assumed, so this shows the size of linkages, not a forecast.</li>
+      <li><b>Code:</b> <a href="https://github.com/wnwamalwa/macroeconomic-observatory-kenya" target="_blank" rel="noopener">github.com/wnwamalwa/macroeconomic-observatory-kenya</a> (GAMS model, SAM data, sources and Python replication).</li>
+    </ul>
+  </div>
+</section>
 <section class="tabpanel" id="tab-about" hidden>
   <div class="head"><h2>About the Observatory</h2><span class="sub">Purpose, method and principles</span></div>
   <div class="aboutgrid">
@@ -337,7 +376,8 @@
 </footer>
 </div>
 
-<script>var DATA=/*@json data/countries.json*/;var MAP=/*@json data/map.json*/;var SIGNALS=/*@json data/signals.json*/;</script>
+<script>var DATA=/*@json data/countries.json*/;var MAP=/*@json data/map.json*/;var SIGNALS=/*@json data/signals.json*/;var KSAM=/*@json data/kenya_sam.json*/;</script>
+<script>/*@inline js/sam.js*/</script>
 <script>/*@inline js/app.js*/</script>
 </body>
 </html>

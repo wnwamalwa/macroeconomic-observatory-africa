@@ -1091,8 +1091,8 @@ function renderShocks(){
 
 /* ================= ROUTING ================= */
 var TABQ={};
-var TABS=["overview","shocks","story","exposure","transmission","impact","scenarios","policy","reports","review","decisions","memory","methods","about"];
-var GRP={overview:"overview",shocks:"shocks",story:"shocks",exposure:"shocks",transmission:"shocks",impact:"shocks",scenarios:"scenarios",policy:"policy",reports:"policy",review:"policy",decisions:"decisions",memory:"decisions",methods:"",about:""};
+var TABS=["ksam","overview","shocks","story","exposure","transmission","impact","scenarios","policy","reports","review","decisions","memory","methods","about"];
+var GRP={ksam:"ksam",overview:"overview",shocks:"shocks",story:"shocks",exposure:"shocks",transmission:"shocks",impact:"shocks",scenarios:"scenarios",policy:"policy",reports:"policy",review:"policy",decisions:"decisions",memory:"decisions",methods:"",about:""};
 var SUB={policy:[["policy","Policy Lab"],["reports","AI analysis & briefs"],["review","Institutional review"]],decisions:[["decisions","Actions & implementation"],["memory","Outcomes & lessons"]],tech:[["methods","Methods & data"],["about","About"]]};
 var CTXT=[["","Shock"],["exposure","Exposure"],["transmission","Transmission"],["impact","Impact"],["scenarios","Scenarios"],["policy","Response"]];
 var NEXT={exposure:["transmission","Trace channels →"],transmission:["impact","See impact →"],impact:["scenarios","Compare scenarios →"],scenarios:["policy","Test policies →"],policy:["reports","Draft a brief →"],reports:["review","Send to review →"]};
@@ -1154,6 +1154,7 @@ function route(){
   if(h==="shocks-scan"){t="shocks";scroll="#shocks-scan"}
   if(h==="overview-map"){t="overview";scroll="#monMap"}
   if(h==="home")t="overview";
+  if(h==="kenya-sam")t="ksam";
   if(h.indexOf("shocks/")===0){shkSel=h.slice(7);t="shocks";scroll="#tab-shocks"}else if(h==="shocks")shkSel=null;
   if(h.indexOf("shock/")===0){var p=h.split("/"),w=ewById(p[1]);if(w){sub=p[2]||"";if(sub==="response")sub="policy";if(CTX!==w.id||!storyC[w.id]){storyC[w.id]=storyC[w.id]||w.list[0].c}if(w.sim&&(CTX!==w.id||sub))useSim(simFor(w,storyC[w.id]));CTX=w.id;t=sub||"story"}else t="shocks"}
   else if(["exposure","transmission","impact"].indexOf(t)<0)CTX=null;
@@ -1169,6 +1170,7 @@ function route(){
   if(t==="overview")renderOverview();if(t==="shocks")renderShocks();if(t==="story")renderStory(ewById(CTX));
   if(t==="exposure"){renderProfile();renderExposure()}if(t==="transmission")renderTransmission();if(t==="impact")renderImpact();if(t==="scenarios")renderScenarios();if(t==="policy")renderPolicy();
   if(t==="reports"){renderAutoBriefs();if(!$("#rOut").textContent)$("#rOut").textContent=templateBrief()}
+  if(t==="ksam"&&window.renderKSAM)window.renderKSAM();
   if(t==="review")renderReview();if(t==="decisions")renderDecisions();if(t==="memory")renderMemory();
   if(t==="methods"){renderVersions();$("#aiStatus").textContent=AI_OK===true?"switched on":AI_OK===false?"not switched on (no API key on the server)":"checked when you first use an AI feature"}
   if(scroll){setTimeout(function(){$(scroll).scrollIntoView({block:"start"})},0)}else window.scrollTo(0,0);

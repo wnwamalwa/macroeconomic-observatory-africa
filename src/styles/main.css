@@ -459,3 +459,25 @@ ul.pw2 li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;al
 ul.pw2 .n{font-family:var(--serif);font-size:26px;font-weight:700;text-align:center}
 ul.pw2 a{font-size:13px;white-space:nowrap}
 footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px}
+
+/* Kenya SAM simulator */
+.ks-sel{width:100%;margin-top:4px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.ks-range{width:100%;accent-color:var(--accent)}
+.ks-kpis{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+.ks-bars{display:grid;gap:7px}
+.ks-row{display:grid;grid-template-columns:minmax(120px,1.3fr) 3fr auto;gap:10px;align-items:center;font-size:13px}
+.ks-track{display:flex;height:14px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.ks-track i{display:block;height:100%}
+.ks-track i.io,.ks-key.io{background:var(--accent)}
+.ks-track i.ind,.ks-key.ind{background:var(--hi)}
+.ks-val{min-width:44px;text-align:right}
+.ks-stack{display:flex;height:18px;border-radius:4px;overflow:hidden;margin:4px 0 8px}
+.ks-stack i{display:block;height:100%}
+.ks-stack i.t,.ks-key.t{background:var(--info)}
+.ks-stack i.s,.ks-key.s{background:var(--ok)}
+.ks-stack i.m,.ks-key.m{background:var(--warn)}
+.ks-key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.ks-table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}
+.ks-table th,.ks-table td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line)}
+.ks-table th:first-child,.ks-table td:first-child{text-align:left}
+@media (max-width:620px){.ks-row{grid-template-columns:1fr 2fr auto}}

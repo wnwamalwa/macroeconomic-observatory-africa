@@ -10,7 +10,7 @@ import { build } from "../scripts/build.mjs";
 
 export const TABS = ["overview", "shocks", "shock/energy", "shock/energy/transmission", "exposure",
   "transmission", "impact", "scenarios", "policy", "reports", "review", "decisions", "memory",
-  "methods", "about", "overview"];
+  "methods", "about", "kenya-sam", "overview"];
 
 function findChrome() {
   const c = [process.env.CHROME_BIN, "google-chrome", "google-chrome-stable", "chromium", "chromium-browser",

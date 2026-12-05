@@ -20,9 +20,11 @@ npm run dev     # build, then view at http://localhost:8000
 | `data/signals.json` | Early-warning signals, warning log, change log | **Every weekly refresh**: usually the only file you edit |
 | `data/countries.json` | 54-country data (IMF WEO, World Bank WDI, UN Comtrade, UNDP HDI) | When the IMF baseline updates |
 | `data/map.json` | Africa map shapes (Natural Earth) | Rarely |
+| `data/kenya_sam.json` | Kenya 2024 SAM for the **Kenya SAM** tab (from [macroeconomic-observatory-kenya](https://github.com/wnwamalwa/macroeconomic-observatory-kenya)) | When the SAM is updated |
 | `src/index.html` | Page layout and text | When you change wording or add a section |
 | `src/styles/main.css` | Look and feel | Rarely |
 | `src/js/app.js` | Models, charts, early-warning rules | When you change a model or rule |
+| `src/js/sam.js` | Kenya SAM Policy Simulator (same equations as the GAMS model) | When you change the simulator |
 | `api/analyst.js` | AI analyst endpoint (needs `ANTHROPIC_API_KEY` on Vercel) | Rarely |
 | `tests/` | Automatic checks | When you add a rule |
 

@@ -12,7 +12,8 @@ test("build resolves every include and embeds valid data", () => {
   };
   JSON.parse(between("var DATA=", ";var MAP="));
   JSON.parse(between("var MAP=", ";var SIGNALS="));
-  JSON.parse(between("var SIGNALS=", ";</script>").replace(/<\\\//g, "</"));
+  JSON.parse(between("var SIGNALS=", ";var KSAM=").replace(/<\\\//g, "</"));
+  JSON.parse(between("var KSAM=", ";</script>"));
   assert.ok(html.startsWith("<!doctype html>"));
   assert.ok(html.includes("Macroeconomic Observatory – Africa"));
 });
