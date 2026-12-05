@@ -1,0 +1,13 @@
+{
+  "name": "macroeconomic-observatory-africa",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Early warning for emerging African economic shocks: detect, trace, simulate, decide.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "dev": "node scripts/build.mjs && python3 -m http.server 8000 --directory dist"
+  },
+  "engines": { "node": ">=18" }
+}

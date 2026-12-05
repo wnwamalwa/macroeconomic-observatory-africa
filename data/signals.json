@@ -1,0 +1,201 @@
+{
+  "asof": "11 Nov 2026",
+  "pinkSheet": {
+    "issue": "November 2026",
+    "published": "3 Nov 2026",
+    "month": "October",
+    "prevMonth": "September",
+    "yagoLabel": "Oct–Dec 2025",
+    "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-November-2026.pdf",
+    "brent": {
+      "m": 125.0,
+      "pm": 116.8,
+      "y2025": 69.0
+    },
+    "cocoa": {
+      "m": 5.75,
+      "yago": 5.78,
+      "y2025": 7.8
+    },
+    "copper": {
+      "m": 14508,
+      "yago": 11112
+    },
+    "wheat": {
+      "m": 317.0,
+      "yago": 239.8
+    },
+    "maize": {
+      "m": 226.5,
+      "yago": 201.9
+    }
+  },
+  "brentSpot": {
+    "value": 92.14,
+    "date": "11 Nov",
+    "src": "US EIA, Europe Brent spot FOB (daily)",
+    "url": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm"
+  },
+  "icpac": {
+    "prob": 90,
+    "enso": "Strengthening",
+    "iod": "Turning positive",
+    "season": "Oct–Dec 2026",
+    "src": "ICPAC GHACOF74"
+  },
+  "events": {
+    "cocoaFarmgate": {
+      "value": -57,
+      "label": "Côte d'Ivoire farmgate price, 2026/27",
+      "src": "Ecofin, 1 Sep"
+    },
+    "redsea": {
+      "text": "Houthis reported in control (11–13 Sep)",
+      "src": "Al Jazeera (news only)",
+      "confirmed": false
+    }
+  },
+  "warnLog": [
+    {
+      "id": "energy",
+      "issued": "25 Sep 2026",
+      "criterion": "Brent monthly average stays at or above $85 in Oct–Dec 2026 (World Bank Pink Sheet)",
+      "check": "Jan 2027",
+      "outcome": "pending",
+      "resolved": "",
+      "leadWeeks": null,
+      "note": "",
+      "predicted": {
+        "country": "MRT",
+        "name": "Mauritania",
+        "gdp_pp": -1.03,
+        "inflation_pp": 1.95,
+        "fiscal_pct_gdp": 0.0,
+        "model": "Rapid shock engine 1.3",
+        "recorded": "26 Sep 2026"
+      },
+      "actual": null
+    },
+    {
+      "id": "cocoa",
+      "issued": "25 Sep 2026",
+      "criterion": "Cocoa monthly average stays at least 15% below Jul–Sep 2025 through Dec 2026 (Pink Sheet)",
+      "check": "Jan 2027",
+      "outcome": "pending",
+      "resolved": "",
+      "leadWeeks": null,
+      "note": "",
+      "predicted": {
+        "country": "CIV",
+        "name": "Côte d'Ivoire",
+        "gdp_pp": -1.8,
+        "inflation_pp": 0.0,
+        "fiscal_pct_gdp": -0.29,
+        "model": "Rapid shock engine 1.3",
+        "recorded": "26 Sep 2026"
+      },
+      "actual": null
+    },
+    {
+      "id": "flood",
+      "issued": "25 Sep 2026",
+      "criterion": "Above-normal Oct–Dec rainfall and flood or crop-loss reports in at least two hotspot countries (ICPAC, FEWS NET, OCHA)",
+      "check": "Jan 2027",
+      "outcome": "pending",
+      "resolved": "",
+      "leadWeeks": null,
+      "note": "",
+      "predicted": {
+        "country": "SOM",
+        "name": "Somalia",
+        "gdp_pp": -3.01,
+        "inflation_pp": 3.0,
+        "fiscal_pct_gdp": -0.22,
+        "model": "Rapid shock engine 1.3",
+        "recorded": "26 Sep 2026"
+      },
+      "actual": null
+    },
+    {
+      "id": "fiscal",
+      "issued": "25 Sep 2026",
+      "criterion": "At least one of the 11 flagged economies requests IMF support, re-profiles debt or misses a payment by Sep 2027",
+      "check": "Sep 2027",
+      "outcome": "pending",
+      "resolved": "",
+      "leadWeeks": null,
+      "note": "",
+      "predicted": {
+        "country": "EGY",
+        "name": "Egypt",
+        "gdp_pp": -0.1,
+        "inflation_pp": 0.13,
+        "fiscal_pct_gdp": -0.87,
+        "model": "Rapid shock engine 1.3",
+        "recorded": "26 Sep 2026"
+      },
+      "actual": null
+    },
+    {
+      "id": "food",
+      "issued": "25 Sep 2026",
+      "criterion": "Wheat or maize monthly average at least 20% above a year earlier in Oct 2026–Mar 2027 (Pink Sheet)",
+      "check": "Apr 2027",
+      "outcome": "pending",
+      "resolved": "",
+      "leadWeeks": null,
+      "note": "",
+      "predicted": null,
+      "actual": null
+    },
+    {
+      "id": "redsea",
+      "issued": "25 Sep 2026",
+      "criterion": "Suez Canal transits at least 20% below a year earlier for two consecutive months (IMF PortWatch)",
+      "check": "Mar 2027",
+      "outcome": "pending",
+      "resolved": "",
+      "leadWeeks": null,
+      "note": "",
+      "predicted": null,
+      "actual": null
+    },
+    {
+      "id": "fx",
+      "issued": "25 Sep 2026",
+      "criterion": "At least two of the six flagged currencies depreciate more than 10% against the US dollar by Mar 2027",
+      "check": "Apr 2027",
+      "outcome": "pending",
+      "resolved": "",
+      "leadWeeks": null,
+      "note": "",
+      "predicted": {
+        "country": "BDI",
+        "name": "Burundi",
+        "gdp_pp": -0.47,
+        "inflation_pp": 1.39,
+        "fiscal_pct_gdp": 0.0,
+        "model": "Rapid shock engine 1.3",
+        "recorded": "26 Sep 2026"
+      },
+      "actual": null
+    }
+  ],
+  "changes": [
+    {
+      "date": "26 Sep 2026",
+      "by": "Build",
+      "text": "Baseline signals set from the World Bank Pink Sheet (Sep 2026), ICPAC GHACOF74 and market reports. Resolution criteria recorded for all seven warnings."
+    },
+    {
+      "date": "26 Sep 2026",
+      "by": "Build",
+      "text": "Model 1.3: oil-importer growth effect now scales with each country's fuel import bill; harvest settings lowered (food-crop share 0.4 → 0.3, linkages 0.3 → 0.2) and food prices now net of imports. Predicted first-year impacts frozen in the warning log for later comparison with outcomes."
+    },
+    {
+      "date": "16 Nov 2026",
+      "by": "Weekly refresh (draft)",
+      "text": "World Bank Pink Sheet Sep 2026 → Nov 2026 issue (published 3 Nov 2026; https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-November-2026.pdf): month Aug → Oct, prevMonth Jul → Sep, yagoLabel Jul–Sep 2025 → Oct–Dec 2025 (October starts a new quarter); Brent m 90.9 → 125.0, pm 83.4 → 116.8 (y2025 69.0 unchanged); cocoa m 5.95 → 5.75, yago 7.33 → 5.78 (y2025 7.80 unchanged); copper m 14,326 → 14,508, yago 9,808 → 11,112; wheat (US HRW) m 330 → 317.0, yago 233.3 → 239.8; maize m 224 → 226.5, yago 191.6 → 201.9. Brent spot 105 (25 Sep, market reports) → 92.14 (11 Nov, US EIA Europe Brent spot FOB, https://www.eia.gov/dnav/pet/hist/RBRTED.htm). asof 25 Sep 2026 → 11 Nov 2026. ICPAC, Red Sea (IMF PortWatch: Suez transits Oct 2026 1,335 vs 1,281 in Oct 2025, +4.2%) and warnLog unchanged."
+    }
+  ]
+}

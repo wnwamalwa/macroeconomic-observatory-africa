@@ -1,0 +1,1 @@
+(function(){var t="dark";try{if(localStorage.getItem("mo-theme")==="light")t="light"}catch(e){}if(t==="dark")document.documentElement.setAttribute("data-theme","dark");else document.documentElement.removeAttribute("data-theme")})();

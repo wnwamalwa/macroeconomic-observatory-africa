@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Macroeconomic Observatory – Africa</title>
+<meta name="description" content="Detect economic shocks, trace how they spread through African economies, simulate their impact and compare policy responses.">
+<script>/*@inline js/theme.js*/</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>/*@inline styles/main.css*/</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="hrow"><div><h1>Macroeconomic Observatory – Africa</h1><p class="tag">Early warning for emerging African shocks <span class="tagflow">Detect → Trace → Simulate → Decide</span></p></div><div class="hlinks"><a href="#methods">Methods &amp; data</a><a href="#about">About</a><button class="themebtn" id="themeBtn" type="button" aria-pressed="false"><i></i><span>Dark mode</span></button></div></div>
+  <div class="small muted" id="verTop"></div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#overview" data-grp="overview">Overview</a>
+  <a href="#shocks" data-grp="shocks">Shocks</a>
+  <a href="#scenarios" data-grp="scenarios">Scenarios</a>
+  <a href="#policy" data-grp="policy">Policy</a>
+  <a href="#decisions" data-grp="decisions">Decisions</a>
+</nav>
+<div class="ctxbar" id="ctxbar" hidden></div>
+<div class="subnav" id="subnav" hidden></div>
+<p class="q" id="tabQ" hidden></p>
+
+<div class="simbar" id="simbar" hidden>
+  <div><div class="eyebrow">Current simulation</div><b id="simTitle"></b> <span class="small muted" id="simSub"></span></div>
+  <div class="acts"><a class="btn" href="#shocks-builder">Change shock</a><a class="btn primary" id="simNext" href="#impact">Next →</a></div>
+</div>
+
+<!-- 1 SHOCK MONITOR -->
+<!-- OVERVIEW -->
+<section class="tabpanel" id="tab-overview">
+  <div class="head"><h2>What's happening across Africa?</h2><span class="sub" id="ovSub"></span></div>
+  <div class="homecards" id="homeCards"></div>
+  <div class="head"><h3 style="font-size:18px">Country status</h3><span class="sub" id="monSub"></span></div>
+  <div class="seg ewseg" id="ovMode" role="group" aria-label="Map shading"><button type="button" data-om="exposure" aria-selected="true">Exposure</button><button type="button" data-om="stage" aria-selected="false">Warning stage</button></div>
+  <div class="monitor">
+    <div class="panel"><div class="map" id="monMap"></div><div class="legendbar" id="monLeg"></div><p class="note" id="ovNote" style="margin-top:6px">Exposure levels follow published rules applied to sourced signals (see Methods). Click a country.</p></div>
+    <div class="panel" id="monPanel"></div>
+  </div>
+  <div class="head"><h3 style="font-size:18px">Current shocks</h3><a class="small" href="#shocks">All shocks →</a></div>
+  <div class="homerisks" id="homeRisks"></div>
+  <div class="grid2">
+    <div class="panel"><div class="head" style="margin-bottom:8px"><h3 style="margin:0;font-size:18px">What could happen?</h3><a class="small" href="#scenarios">All scenarios →</a></div><div id="ovWhat"></div></div>
+    <div class="panel"><div class="head" style="margin-bottom:8px"><h3 style="margin:0;font-size:18px">Policy watch</h3><a class="small" href="#policy">Open Policy →</a></div><div id="ovPolicy"></div></div>
+  </div>
+</section>
+
+<!-- SHOCKS -->
+<section class="tabpanel" id="tab-shocks" hidden>
+  <div class="head"><h2>Shocks</h2><span class="sub">Each map shows where a shock hits. Choose one to explore its footprint, then follow it from detection to response.</span></div>
+  <div class="panel shkbig" id="shkBig" hidden>
+    <div class="head" id="shkHead" style="margin-bottom:10px"></div>
+    <div class="monitor"><div><div class="map" id="shkMap"></div><div class="legendbar" id="shkLeg"></div></div><div class="panel" id="shkSide" style="background:var(--surface2)"></div></div>
+  </div>
+  <div class="seg ewseg" id="shkFilter"></div>
+  <div class="mgrid" id="shkList"></div>
+  <div class="split" id="shocks-scan">
+    <div class="panel">
+      <div class="head" style="margin-bottom:8px"><h2 style="font-size:18px">Shock detection: investigate a new signal</h2><span class="ai">AI-assisted · prototype</span></div>
+      <p class="small muted" style="margin-bottom:10px">Paste a headline, press release or bulletin. The analyst classifies the shock, traces likely channels and suggests a simulation. Numbers still come from the models.</p>
+      <label for="scanIn" class="small" style="font-weight:600">Signal</label>
+      <textarea id="scanIn" rows="4">Ivory Coast cuts cocoa farmgate price 57% to 1,200 CFA francs per kg for the 2026/27 main crop as world prices fall.</textarea>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="scanBtn" type="button">Classify and trace</button><button class="btn" id="scanEx" type="button">Try: maize export ban</button></div>
+      <div id="scanOut" style="margin-top:12px"></div>
+    </div>
+    <div class="panel">
+      <div class="head" style="margin-bottom:8px"><h2 style="font-size:20px">Shock timeline: past shocks in Africa</h2></div>
+      <div id="history"></div>
+    </div>
+  </div>
+  <details class="tech"><summary>Technical details: all leading signals, thresholds, stages and sources</summary><div id="ews" class="ews"></div></details>
+</section>
+
+<!-- SHOCK (contextual) -->
+<section class="tabpanel" id="tab-story" hidden><div id="story"></div></section>
+
+<!-- 2 EXPOSURE -->
+<section class="tabpanel" id="tab-exposure" hidden>
+  <div class="head"><h2>Exposure</h2><span class="sub" id="expSub"></span></div>
+  <div class="panel ee"><div class="head" style="margin-bottom:6px"><div><div class="eyebrow" style="color:var(--accent)">Early exposure</div><h3 style="font-size:19px;margin-top:2px">Where could the next shock hit hardest?</h3></div><a class="small" href="#shocks">All shocks →</a></div>
+    <p class="small muted" style="margin-bottom:10px">The Observatory combines the current early-warning signals with each country's structural vulnerabilities, to show who is exposed before a shock fully arrives. Choose a warning to map it and profile its most exposed economy.</p>
+    <div class="tw" style="border:0"><table id="eeTable" style="min-width:680px"></table></div></div>
+  <div class="panel"><div class="head" style="margin-bottom:10px"><h3 style="margin:0;font-size:18px" id="profT"></h3><span id="profLvl"></span></div><div id="profile"></div></div>
+  <div class="split">
+    <div class="panel"><div class="xctl"><label class="small"><span class="lab">Shock</span><select id="xShock"></select></label><label class="small"><span class="lab">Map view</span><select id="xLayer"></select></label></div><h3 id="expMapT" style="margin-top:10px"></h3><div class="map" id="expMap"></div><div class="legendbar" id="expLeg"></div><p class="note" id="expNote" style="margin-top:6px"></p></div>
+    <div class="panel"><h3 id="whyT"></h3><div id="why"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Who is exposed next?</h3><p class="small muted" style="margin-bottom:8px">How exposure spreads from the origin to other economies, sectors and households.</p><div id="prop"></div></div>
+    <div class="panel"><h3>What if the shock is larger or smaller?</h3><div id="sizes"></div></div>
+  </div>
+  <div class="panel"><h3 id="expRankT"></h3><p class="small muted" id="expRankS" style="margin-bottom:8px"></p><ul class="rank cols" id="expRank"></ul></div>
+</section>
+
+<!-- 3 TRANSMISSION -->
+<section class="tabpanel" id="tab-transmission" hidden>
+  <div class="head"><h2>Transmission</h2><span class="sub">How the shock moves through the economy. Values are first-year estimates from the Observatory's models.</span></div>
+  <div class="panel thero">
+    <div class="head" style="margin-bottom:10px"><h2 style="font-size:20px">Transmission map</h2><span id="tconf"></span></div>
+    <p class="small muted" style="margin-bottom:10px">Click any step to see how it is estimated, the data behind it, the model used and how confident we are.</p>
+    <div class="tgrid"><div class="tmap" id="tmap"></div><aside class="tdet panel" id="tdet"></aside></div>
+  </div>
+  <div class="panel"><h3>In plain language</h3><p id="trText"></p></div>
+  <details class="tech"><summary>Technical details: evidence grades, orchestration, sectors and model pathway</summary>
+  <div class="grid2">
+    <div class="panel"><h3>Evidence and confidence</h3><div id="tevid"></div></div>
+    <div class="panel"><div class="head" style="margin-bottom:8px"><h3 style="margin:0">Orchestration</h3><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="ai">AI-assisted · prototype</span><span class="pill warn">Continuous scanning · in development</span></span></div><div id="torch"></div></div>
+  </div>
+  <div class="panel"><h3>Where it lands</h3><div class="sectors" id="trSectors"></div></div>
+  <div class="grid2">
+    <div class="panel"><h3>Model pathway</h3>
+      <div class="pathway"><div class="pw now"><span class="pill ok">Now</span><b>Reduced-form transmission</b><span>Exposure, pass-through, multipliers and fiscal elasticities. Every number on this site.</span></div>
+      <div class="pw"><span class="pill warn">Next</span><b>Econometric and SAM-based sector models</b><span>Estimated pass-through (ARDL/VAR) and input–output multipliers from national Social Accounting Matrices.</span></div>
+      <div class="pw"><span class="pill off">Later</span><b>CGE and microsimulation</b><span>Economy-wide reallocation, then effects on households, poverty and jobs.</span></div></div>
+      <div id="trModels" style="margin-top:12px"></div></div>
+  </div>
+  </details>
+</section>
+
+<!-- 4 IMPACT -->
+<section class="tabpanel" id="tab-impact" hidden>
+  <div class="head"><h2>Impact</h2><span class="sub">Baseline (IMF, April 2026) against the shock scenario, with no policy response. Ranges show uncertainty.</span></div>
+  <p class="stamp" id="impStamp"></p>
+  <div class="kpis" id="impKpis"></div>
+  <div class="tw"><table id="impTable"></table></div>
+  <div class="panel">
+    <div class="head" style="margin-bottom:8px"><h3 style="margin:0">What the results say</h3><button class="btn" id="explainBtn" type="button"><span class="ai">Explain with AI</span></button></div>
+    <p id="impText"></p>
+    <div id="impAi" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- 5 SCENARIOS -->
+<section class="tabpanel" id="tab-scenarios" hidden>
+  <div class="head"><h2>Scenarios</h2><span class="sub" id="scnSub">The same shock under different assumptions about size, duration and market reaction.</span></div>
+  <div class="whatif" id="shocks-builder">
+    <div class="wi-head"><div><div class="eyebrow" style="color:var(--accent)">What if?</div><h2>Simulate a shock</h2></div><span class="small muted">Rapid engine · results in under a second · ranges show uncertainty</span></div>
+    <div class="wi-grid">
+      <div class="form">
+        <div class="field"><span class="lbl" id="lType">Select shock</span>
+          <div class="shocktypes" role="group" aria-labelledby="lType" id="bType">
+            <button type="button" data-v="oil"><b>Oil ↑</b><span>Import bill, fuel prices</span></button>
+            <button type="button" data-v="commodity"><b>Commodity ↓↑</b><span>Export prices or volumes</span></button>
+            <button type="button" data-v="harvest"><b>Harvest ↓</b><span>Drought, flood, pests</span></button>
+            <button type="button" data-v="rates"><b>Interest rates ↑</b><span>Debt service</span></button>
+          </div></div>
+        <div class="grid2">
+          <div class="field"><label for="bCountry">Country</label><select id="bCountry"></select></div>
+          <div class="field" id="fCom"><label for="bCom">Export</label><select id="bCom"></select></div>
+        </div>
+        <div class="field"><div class="lh"><label for="bSize" id="lSize">Size</label><output id="oSize"></output></div>
+          <input type="range" id="bSize"><div class="ends"><span id="eMin"></span><span id="eMid" class="muted"></span><span id="eMax"></span></div></div>
+        <div class="field"><span class="lbl" id="lDur">Duration</span>
+          <div class="seg" role="group" aria-labelledby="lDur" id="bDur"></div></div>
+        <p class="note" id="bHint"></p>
+      </div>
+      <div class="wi-res">
+        <div class="kpis" id="wiKpis"></div>
+        <div><div class="lab" style="margin-bottom:6px">Why?</div><div class="trace" id="wiWhy"></div></div>
+        <div class="wi-acts"><button class="btn primary" id="bRun" type="button">Run full analysis →</button><a class="btn" href="#exposure">Exposure</a><a class="btn" href="#policy">Test policies</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="scnbar"><p class="small" id="scnTag"></p><div class="acts"><button class="btn" id="scnSave" type="button">Save scenario</button><button class="btn" id="scnShare" type="button">Copy link</button></div></div>
+  <p class="small muted" id="scnMsg" aria-live="polite"></p>
+  <div class="tw"><table id="scnTable" class="scntbl"></table></div>
+  <div class="grid2">
+    <div class="panel"><h3>GDP growth, change in pp</h3><div class="bars" id="scnGdp"></div></div>
+    <div class="panel"><h3 id="scnInfT">Inflation, change in pp</h3><div class="bars" id="scnInf"></div><p class="note" id="scnInfN" style="margin-top:6px"></p></div>
+  </div>
+  <div class="panel"><h3>Compare saved scenarios</h3><div id="scnSaved"></div></div>
+  <div class="panel"><h3>Duration matters</h3><div class="tw" style="border:0"><table id="durTable"></table></div></div>
+  <div class="panel"><h3>Shock library</h3><p class="small muted" style="margin-bottom:8px">Start a what-if from a hypothetical shock. Types the rapid engine cannot yet model are marked.</p><div class="library" id="library"></div></div>
+  <details class="tech"><summary>Model pathway: macro, sectoral and CGE models</summary><div class="pathway" style="margin-top:8px"><div class="pw now"><span class="pill ok">Now</span><b>Rapid reduced-form engine</b><span>Every number on this site: exposure, pass-through, multipliers and fiscal elasticities.</span></div><div class="pw"><span class="pill warn">Next</span><b>Econometric and sectoral (SAM input–output) models</b><span>Estimated pass-through and sector multipliers for sectoral effects.</span></div><div class="pw"><span class="pill off">Later</span><b>CGE and microsimulation</b><span>Economy-wide reallocation, then households, poverty and jobs. Not yet available; no CGE results are shown.</span></div></div></details>
+</section>
+
+<!-- 6 POLICY LAB -->
+<section class="tabpanel" id="tab-policy" hidden>
+  <div class="head"><h2>Policy Lab</h2><span class="sub">What happens if government intervenes? The Lab shows trade-offs; it does not pick a winner.</span></div>
+  <div class="panel"><h3>Choose responses to compare</h3><div class="polopts" id="polOpts"></div></div>
+  <div class="panel"><h3>Outcome tree</h3><div class="tree" id="polTree"></div></div>
+  <div class="tw"><table id="polTable"></table></div>
+  <div class="panel"><h3>Trade-offs and assumptions</h3><div id="polNotes" class="grid2"></div></div>
+</section>
+
+<!-- REVIEW -->
+<section class="tabpanel" id="tab-review" hidden>
+  <div class="head"><h2>Institutional review</h2><span class="sub">Every report moves from an Observatory draft through technical review and institutional comments to approval. Nothing is overwritten.</span></div>
+  <div id="rvRole"></div>
+  <div class="rvgrid"><div class="panel"><h3>Reports</h3><div id="rvList" class="rvlist"></div></div><div class="panel" id="rvDet"></div></div>
+  <details class="panel"><summary><b>Who can do what</b></summary><div class="tw" style="border:0;margin-top:8px"><table id="rvPerm" style="min-width:640px"></table></div><p class="note" style="margin-top:6px">Institutions take part only when formally invited and authorised. Having an account does not imply endorsement of any report.</p></details>
+</section>
+
+<!-- DECISIONS -->
+<section class="tabpanel" id="tab-decisions" hidden>
+  <div class="head"><h2>Decision tracker</h2><span class="sub">Recommended actions from each report, who owns them and where they stand.</span></div>
+  <div id="dcRole"></div>
+  <div class="alerts" id="dcCards"></div>
+  <div class="panel"><h3>All recommended actions</h3><div class="tw" style="border:0"><table id="dcTable" style="min-width:680px"></table></div><div id="dcAdd" style="margin-top:10px"></div></div>
+</section>
+
+<!-- MEMORY -->
+<section class="tabpanel" id="tab-memory" hidden>
+  <div class="head"><h2>Observatory memory</h2><span class="sub">What the system warned, what experts corrected, what actually happened, and what changed as a result.</span></div>
+  <div id="mmRole"></div>
+  <div class="panel"><h3>Early-warning performance</h3><div class="kpis" id="mmKpi"></div><p class="note" style="margin-top:8px">Each warning is logged with a resolution rule and a frozen model prediction written when it is issued, so it can be scored honestly later: was the signal right (hit, false alarm or miss) and was the size right (predicted versus observed impact). Rates are shown once warnings resolve; they need at least ten resolved warnings to mean much.</p><div class="tw" style="border:0;margin-top:10px"><table id="mmWarn" style="min-width:900px"></table></div></div>
+  <div class="grid2">
+    <div class="panel"><h3>How corrections become learning</h3><ol class="pipe" id="mmPipe"></ol><p class="note">The system learns from validated evidence and outcomes, not from any single reviewer. An accepted correction becomes a versioned candidate change, is back-tested against past shocks, and only then changes the model, data or rules.</p></div>
+    <div class="panel"><h3>Signal updates</h3><ul class="vers" id="mmChanges"></ul><p class="note">Signals are refreshed weekly from the World Bank, IMF and ICPAC; each refresh is drafted for human review before it is published.</p></div>
+  </div>
+  <div class="panel"><h3>Learning records</h3><div class="tw" style="border:0"><table id="mmLearn" style="min-width:760px"></table></div></div>
+  <div class="panel"><h3>Audit trail</h3><div id="mmAudit"></div></div>
+</section>
+
+<!-- 7 METHODS -->
+<section class="tabpanel" id="tab-methods" hidden>
+  <div class="head"><h2>Methods &amp; Transparency</h2><span class="sub">Data, models, AI, uncertainty and versioning: what runs today and every assumption behind the numbers.</span></div>
+  <div class="panel"><h3>Model hierarchy</h3><div class="levels" id="levels"></div></div>
+  <div class="panel"><h3>Architecture</h3><div class="arch" id="arch"></div>
+    <p class="note" style="margin-top:10px">Live: running on this site. In development: being built with partner teams. Planned: designed, not yet built. Every result on this site today comes from the live reduced-form engines, not from CGE or microsimulation models.</p></div>
+  <div class="panel"><h3>AI layer</h3>
+    <div class="grid2">
+      <div><p class="small"><b>What the AI does:</b> reads signals (news, releases, bulletins), classifies the shock, traces likely channels, chooses which models to run, and explains results and drafts briefs in plain language.</p>
+      <p class="small" style="margin-top:6px"><b>What it does not do:</b> produce the numbers. Every figure comes from the models below and is passed to the AI, which is told not to invent figures or pick a single best policy.</p></div>
+      <div><p class="small"><b>Status:</b> <span id="aiStatus">not yet checked</span></p>
+      <p class="small" style="margin-top:6px">To switch it on, add an <span class="mono">ANTHROPIC_API_KEY</span> environment variable to the Vercel project and redeploy. Without a key, the site uses its rule-based tracer and template briefs. Set a spending limit on the key.</p></div>
+    </div></div>
+  <div class="panel"><h3>Reduced-form engines (live)</h3>
+    <div class="formula" id="formulas"></div></div>
+  <div class="panel"><h3>Parameters</h3><p class="small muted" style="margin-bottom:10px">Change a value to rerun every simulation on the site.</p><div class="params" id="params"></div>
+    <div style="margin-top:10px"><button class="btn" id="resetParams" type="button">Reset to defaults</button></div></div>
+  <div class="panel"><h3>Data</h3><div class="tw" style="border:0"><table id="dataTable" style="min-width:560px"></table></div></div>
+  <div class="panel"><h3>Data sources: priority and roadmap</h3>
+    <p class="small muted" style="margin-bottom:10px">The Observatory uses official databases from UN agencies, international financial institutions and African institutions first. News and market reports are used only where no institutional source exists yet, and are marked.</p>
+    <div class="tw" style="border:0"><table style="min-width:620px"><thead><tr><th>Institution</th><th>Database</th><th>Used for</th><th>Status</th></tr></thead><tbody>
+      <tr><td>IMF</td><td>World Economic Outlook; Fiscal Monitor</td><td>Growth, inflation, balances, debt, interest, revenue</td><td><span class="pill ok">In use</span></td></tr>
+      <tr><td>World Bank</td><td>World Development Indicators; Pink Sheet</td><td>Trade structure, agriculture, jobs, reserves; commodity prices</td><td><span class="pill ok">In use</span></td></tr>
+      <tr><td>UN Statistics Division</td><td>UN Comtrade</td><td>Main commodity exports by HS code</td><td><span class="pill ok">In use</span></td></tr>
+      <tr><td>UNDP</td><td>Human Development Report data centre</td><td>Human Development Index (vulnerability)</td><td><span class="pill ok">In use</span></td></tr>
+      <tr><td>IGAD / ICPAC</td><td>Greater Horn Climate Outlook Forum</td><td>Seasonal rainfall alerts</td><td><span class="pill ok">In use</span></td></tr>
+      <tr><td>UN Economic Commission for Africa</td><td>ECA statistics; Economic Report on Africa</td><td>Regional aggregates, AfCFTA trade</td><td><span class="pill warn">Planned</span></td></tr>
+      <tr><td>African Union</td><td>AU statistics (AUSTAT); Agenda 2063 indicators</td><td>Continental indicators and targets</td><td><span class="pill warn">Planned</span></td></tr>
+      <tr><td>African Development Bank</td><td>Africa Information Highway; African Economic Outlook</td><td>Country projections, debt</td><td><span class="pill warn">Planned</span></td></tr>
+      <tr><td>FAO / WFP</td><td>FAOSTAT, GIEWS food prices; HungerMap</td><td>Food import dependence, local food prices, food insecurity</td><td><span class="pill warn">Planned</span></td></tr>
+      <tr><td>UNCTAD</td><td>UNCTADstat; commodity dependence</td><td>Commodity dependence, maritime transport</td><td><span class="pill warn">Planned</span></td></tr>
+      <tr><td>IMF</td><td>PortWatch</td><td>Red Sea, Suez and port disruptions</td><td><span class="pill warn">Planned</span></td></tr>
+    </tbody></table></div></div>
+  <div class="panel"><h3>Limitations</h3>
+    <ul style="margin:0;padding-left:18px;display:grid;gap:4px">
+      <li>Results are first-round estimates from transparent rules of thumb. They are not forecasts and not CGE results.</li>
+      <li>The same parameters are applied to all countries unless country data exist (exposure, debt, agriculture, labour force, exchange-rate regime).</li>
+      <li>IMF baselines were made in April 2026, before the September oil shock and the cocoa price cut.</li>
+      <li>Trade data come from different years for different countries; several are older than 2020 and are flagged.</li>
+      <li>Jobs are an approximate change in employment consistent with the growth change, not a count of layoffs.</li>
+      <li>AI output is checked against the model numbers passed to it, but it can still err. Treat it as a draft for review.</li>
+    </ul></div>
+  <div class="grid2">
+    <div class="panel"><h3>Uncertainty</h3><p class="small"><b>Warnings and estimates are different things.</b> Early warnings identify emerging risks from observed signals; scenario models estimate their potential economic consequences if the shock occurs. Neither is an official forecast. Every rapid-engine result is shown with a range. The low end re-runs the model with all transmission parameters 35% weaker; the high end with them 40% stronger (shares capped at 100%). The range reflects parameter uncertainty only, not data errors or model structure.</p></div>
+    <div class="panel"><h3>Versioning</h3><div class="kv small" id="versions"></div></div>
+  </div>
+  <div class="panel"><h3>Early-warning rules</h3><p class="small" style="margin-bottom:8px">Each emerging risk is tracked by two or three leading signals, each with a published threshold. <b>Watch</b>: one signal crosses its threshold. <b>Warning</b>: two or more cross. <b>Imminent</b>: every signal crosses and the shock is expected within about a month. <b>Confirmed</b>: the shock is under way in observed data. The same four stages are used everywhere on the site. A risk resting on news reports alone, or missing its market data, is capped at Watch. Signal strength (Weak, Moderate, Strong) follows the stage; it is a rule-based assessment, not a statistical probability. Numeric probabilities are planned once the rules are back-tested against past African shocks (2008 food prices, 2014–16 oil collapse, 2020 pandemic, 2022 food and fuel).</p><div class="tw" style="border:0"><table id="ewRules" style="min-width:620px"></table></div></div>
+  <div class="panel"><h3>Country exposure rules (monitor map)</h3><p class="small" style="margin-bottom:8px">The map rates each country's exposure to the current warnings (high, medium, low). This is separate from the warning stages above, which rate the shock itself.</p><div class="tw" style="border:0"><table id="sevRules" style="min-width:560px"></table></div></div>
+</section>
+
+<!-- 8 REPORTS -->
+<section class="tabpanel" id="tab-reports" hidden>
+  <div class="head"><h2>Reports</h2><span class="sub">AI-assisted drafts from the current simulation, and researcher-produced analysis.</span></div>
+  <div class="split">
+    <div class="panel">
+      <div class="form">
+        <div class="field"><label for="rAud">Audience</label>
+          <select id="rAud"><option>Ministry of finance / treasury</option><option>Central bank monetary policy committee</option><option>Parliamentary budget committee</option><option>Regional body (AU, AfDB, RECs)</option><option>Development partners</option></select></div>
+        <button class="btn primary" id="rAi" type="button"><span>Draft brief with AI</span></button>
+        <button class="btn" id="rTpl" type="button">Build template brief</button>
+        <button class="btn" id="rCopy" type="button">Copy text</button>
+        <p class="note" id="rStatus"></p>
+        <p class="note">Drafts are for review by a senior economist before release.</p>
+      </div>
+    </div>
+    <div class="panel"><div class="outbox"><div class="out" id="rOut"></div></div></div>
+  </div>
+  <div class="head"><h2 style="font-size:20px">Latest automatic briefs</h2><span class="sub">One per early warning the rapid engine can model, for its most exposed economy. Drafts only until approved in Review.</span></div>
+  <div class="library" id="autoBriefs"></div>
+</section>
+
+<!-- 9 ABOUT -->
+<section class="tabpanel" id="tab-about" hidden>
+  <div class="head"><h2>About the Observatory</h2><span class="sub">Purpose, method and principles</span></div>
+  <div class="aboutgrid">
+    <div class="panel">
+      <h3>Why it exists</h3>
+      <p class="aboutp">Africa's economies are hit by shocks they do not control: oil and food prices, droughts and floods, global interest rates, shipping disruptions, commodity booms and busts. By the time the effects show up in official statistics, the decisions that could have softened them have usually been made.</p>
+      <p class="aboutp">The Observatory closes that gap. It helps policymakers, researchers, journalists and development partners answer one question quickly: <b>which shocks are emerging, where will they hit Africa, how large could the impact be, and what happens under different policy responses?</b></p>
+      <p class="aboutp">Early warnings identify emerging risks; scenario models estimate their potential economic consequences if the shock occurs. Neither is an official forecast.</p>
+      <h3 style="margin-top:16px">How it works</h3>
+      <ol class="steps">
+        <li><b>Detect.</b> Scan official data releases, climate forecasts, commodity prices and news, and flag shocks that matter for African economies, from Watch to Warning, Imminent and Confirmed. <a href="#shocks">Early Warning</a></li>
+        <li><b>Trace.</b> Find which countries and sectors are exposed, and the channels through which the shock spreads. <a href="#exposure">Exposure</a> · <a href="#transmission">Transmission</a></li>
+        <li><b>Model.</b> Run the right model: the rapid shock engine today; econometric, input–output and CGE models as they are built, and estimate the first-year impact. <a href="#impact">Impact</a> · <a href="#methods">Methods</a></li>
+        <li><b>Simulate.</b> Estimate effects on growth, inflation, jobs, trade, the budget, debt and welfare, and test different sizes and durations. <a href="#scenarios">Scenarios</a></li>
+        <li><b>Review, act, learn.</b> Invited institutions review and approve each report, recommended actions are tracked to completion, and every warning is scored against what actually happened so the Observatory improves. <a href="#review">Review</a> · <a href="#decisions">Decisions</a> · <a href="#memory">Memory</a></li>
+        <li><b>Advise.</b> Compare policy responses side by side, showing trade-offs rather than picking a winner, and draft briefs for review. <a href="#policy">Policy Lab</a> · <a href="#reports">Reports</a></li>
+      </ol>
+    </div>
+    <div class="panel"><h3>The system in one picture</h3><svg viewBox="0 0 640 1010" class="diagram" role="img" aria-label="How the Observatory works: Africa, AI shock scanner, climate, fiscal and trade shocks, exposure engine, sector transmission, CGE, econometrics and input-output models, impact results, policy lab, options, comparison, institutional review, decision tracker, observatory memory, feeding back into the next warning"><defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="da"/></marker></defs><rect x="210" y="10" width="220" height="40" rx="8" class="dn root"/><text x="320" y="34" text-anchor="middle" class="dt root">AFRICA · 54 ECONOMIES</text><line x1="320" y1="50" x2="320" y2="84" class="dl" marker-end="url(#arw)"/><rect x="200" y="86" width="240" height="40" rx="8" class="dn ai"/><text x="320" y="110" text-anchor="middle" class="dt ai">AI SHOCK SCANNER</text><line x1="320" y1="126" x2="320" y2="144" class="dl"/><line x1="130" y1="144" x2="510" y2="144" class="dl"/><line x1="130" y1="144" x2="130" y2="164" class="dl" marker-end="url(#arw)"/><rect x="50" y="166" width="160" height="46" rx="8" class="dn "/><text x="130" y="185" text-anchor="middle" class="dt ">Climate</text><text x="130" y="202" text-anchor="middle" class="ds ">drought, floods</text><line x1="320" y1="144" x2="320" y2="164" class="dl" marker-end="url(#arw)"/><rect x="240" y="166" width="160" height="46" rx="8" class="dn "/><text x="320" y="185" text-anchor="middle" class="dt ">Fiscal</text><text x="320" y="202" text-anchor="middle" class="ds ">debt, interest</text><line x1="510" y1="144" x2="510" y2="164" class="dl" marker-end="url(#arw)"/><rect x="430" y="166" width="160" height="46" rx="8" class="dn "/><text x="510" y="185" text-anchor="middle" class="dt ">Trade</text><text x="510" y="202" text-anchor="middle" class="ds ">prices, shipping</text><line x1="130" y1="212" x2="130" y2="230" class="dl"/><line x1="320" y1="212" x2="320" y2="230" class="dl"/><line x1="510" y1="212" x2="510" y2="230" class="dl"/><line x1="130" y1="230" x2="510" y2="230" class="dl"/><line x1="320" y1="230" x2="320" y2="250" class="dl" marker-end="url(#arw)"/><rect x="200" y="252" width="240" height="40" rx="8" class="dn eng"/><text x="320" y="276" text-anchor="middle" class="dt eng">EXPOSURE ENGINE</text><line x1="320" y1="292" x2="320" y2="326" class="dl" marker-end="url(#arw)"/><rect x="200" y="328" width="240" height="40" rx="8" class="dn eng"/><text x="320" y="352" text-anchor="middle" class="dt eng">SECTOR TRANSMISSION</text><line x1="320" y1="368" x2="320" y2="386" class="dl"/><line x1="130" y1="386" x2="510" y2="386" class="dl"/><line x1="130" y1="386" x2="130" y2="406" class="dl" marker-end="url(#arw)"/><rect x="50" y="408" width="160" height="46" rx="8" class="dn "/><text x="130" y="427" text-anchor="middle" class="dt ">CGE</text><text x="130" y="444" text-anchor="middle" class="ds plan">planned</text><line x1="320" y1="386" x2="320" y2="406" class="dl" marker-end="url(#arw)"/><rect x="240" y="408" width="160" height="46" rx="8" class="dn "/><text x="320" y="427" text-anchor="middle" class="dt ">Econometrics</text><text x="320" y="444" text-anchor="middle" class="ds dev">in development</text><line x1="510" y1="386" x2="510" y2="406" class="dl" marker-end="url(#arw)"/><rect x="430" y="408" width="160" height="46" rx="8" class="dn "/><text x="510" y="427" text-anchor="middle" class="dt ">Input–output</text><text x="510" y="444" text-anchor="middle" class="ds dev">in development</text><line x1="130" y1="454" x2="130" y2="472" class="dl"/><line x1="320" y1="454" x2="320" y2="472" class="dl"/><line x1="510" y1="454" x2="510" y2="472" class="dl"/><line x1="130" y1="472" x2="510" y2="472" class="dl"/><line x1="320" y1="472" x2="320" y2="492" class="dl" marker-end="url(#arw)"/><rect x="200" y="494" width="240" height="40" rx="8" class="dn eng"/><text x="320" y="518" text-anchor="middle" class="dt eng">IMPACT RESULTS</text><line x1="320" y1="534" x2="320" y2="568" class="dl" marker-end="url(#arw)"/><rect x="200" y="570" width="240" height="40" rx="8" class="dn ai"/><text x="320" y="594" text-anchor="middle" class="dt ai">POLICY LAB</text><line x1="320" y1="610" x2="320" y2="628" class="dl"/><line x1="130" y1="628" x2="510" y2="628" class="dl"/><line x1="130" y1="628" x2="130" y2="648" class="dl" marker-end="url(#arw)"/><rect x="50" y="650" width="160" height="40" rx="8" class="dn "/><text x="130" y="674" text-anchor="middle" class="dt ">No action</text><line x1="320" y1="628" x2="320" y2="648" class="dl" marker-end="url(#arw)"/><rect x="240" y="650" width="160" height="40" rx="8" class="dn "/><text x="320" y="674" text-anchor="middle" class="dt ">Policy A</text><line x1="510" y1="628" x2="510" y2="648" class="dl" marker-end="url(#arw)"/><rect x="430" y="650" width="160" height="40" rx="8" class="dn "/><text x="510" y="674" text-anchor="middle" class="dt ">Policy B</text><line x1="130" y1="690" x2="130" y2="708" class="dl"/><line x1="320" y1="690" x2="320" y2="708" class="dl"/><line x1="510" y1="690" x2="510" y2="708" class="dl"/><line x1="130" y1="708" x2="510" y2="708" class="dl"/><line x1="320" y1="708" x2="320" y2="728" class="dl" marker-end="url(#arw)"/><rect x="200" y="730" width="240" height="40" rx="8" class="dn root"/><text x="320" y="754" text-anchor="middle" class="dt root">COMPARISON</text><line x1="320" y1="770" x2="320" y2="798" class="dl" marker-end="url(#arw)"/><rect x="200" y="800" width="240" height="46" rx="8" class="dn "/><text x="320" y="819" text-anchor="middle" class="dt ">INSTITUTIONAL REVIEW</text><text x="320" y="836" text-anchor="middle" class="ds ">experts · agencies · researchers</text><line x1="320" y1="846" x2="320" y2="874" class="dl" marker-end="url(#arw)"/><rect x="200" y="876" width="240" height="46" rx="8" class="dn "/><text x="320" y="895" text-anchor="middle" class="dt ">DECISION TRACKER</text><text x="320" y="912" text-anchor="middle" class="ds ">actions · owners · status</text><line x1="320" y1="922" x2="320" y2="950" class="dl" marker-end="url(#arw)"/><rect x="200" y="952" width="240" height="46" rx="8" class="dn ai"/><text x="320" y="971" text-anchor="middle" class="dt ai">OBSERVATORY MEMORY</text><text x="320" y="988" text-anchor="middle" class="ds">outcomes · corrections · lessons</text><path d="M440,975 H622 V106 H444" fill="none" class="dl" marker-end="url(#arw)"/><text x="614" y="540" text-anchor="middle" class="ds" transform="rotate(-90 614 540)">learning feeds the next warning</text></svg>
+      <div class="legendbar"><span><i style="background:var(--accent-soft);outline-color:var(--accent)"></i>AI orchestration</span><span><i style="background:var(--surface2)"></i>Engines and results</span><span class="st warn">In development</span><span class="st off">Planned</span></div>
+      <p class="note" style="margin-top:6px">Today every number comes from the live rapid shock engine. The CGE, econometric and input–output layers are shown where they will plug in. Climate, fiscal and trade stand for all shock types, including commodity, financial, governance and health shocks.</p></div>
+  </div>
+  <div class="grid3">
+    <div class="panel"><h3>Principles</h3><ul class="plist">
+      <li><b>Official data first.</b> UN agencies, the IMF, the World Bank and African institutions; news only where no institutional source exists yet, and marked as such.</li>
+      <li><b>Transparent models.</b> Every formula, parameter and assumption is published and can be changed.</li>
+      <li><b>AI orchestrates, models calculate.</b> AI classifies shocks, traces channels, chooses models and explains results. It never produces the numbers.</li></ul></div>
+    <div class="panel"><h3>Principles, continued</h3><ul class="plist">
+      <li><b>Trade-offs, not verdicts.</b> The Policy Lab shows what each option costs and delivers; the decision stays with policymakers.</li>
+      <li><b>Uncertainty shown.</b> Results carry ranges and version stamps.</li>
+      <li><b>Continental by design.</b> All 54 economies, compared on the same basis.</li></ul></div>
+    <div class="panel"><h3>What it is not</h3><ul class="plist">
+      <li>Not a forecast. Results are scenario estimates under stated assumptions.</li>
+      <li>Not an official position of any government or institution.</li>
+      <li>Not a substitute for country expertise. Automatic briefs are drafts for review.</li></ul></div>
+  </div>
+</section>
+
+<footer>
+  <div>Macroeconomic Observatory – Africa · Version 1.4 (September 2026)</div>
+  <div>Data: IMF World Economic Outlook and Fiscal Monitor (April 2026); World Bank WDI and Pink Sheet; UN Comtrade; ICPAC (IGAD). Market and news reports are used only where no institutional source exists yet. Boundaries: Natural Earth; they do not imply any judgement on the legal status of any territory.</div>
+  <div>Estimates are illustrative, are not official forecasts and do not represent the position of any institution until reviewed.</div>
+</footer>
+</div>
+
+<script>var DATA=/*@json data/countries.json*/;var MAP=/*@json data/map.json*/;var SIGNALS=/*@json data/signals.json*/;</script>
+<script>/*@inline js/app.js*/</script>
+</body>
+</html>
